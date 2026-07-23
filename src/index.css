@@ -1762,84 +1762,128 @@ h1, h2, h3, h4, h5, h6 {
    MOBIL RESPONSIVE & PREMIUM OVERHAUL STYLES
    ========================================== */
 
-/* Mobil Navigasyon Çekmecesi (Drawer) */
-.mobile-drawer {
-  position: fixed;
-  inset: 0;
-  z-index: 999;
-  visibility: hidden;
-  pointer-events: none;
-  transition: visibility 0.3s ease;
-}
-
-.mobile-drawer.open {
-  visibility: visible;
-  pointer-events: auto;
-}
-
-.mobile-drawer-backdrop {
-  position: absolute;
-  inset: 0;
-  background-color: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(4px);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.mobile-drawer.open .mobile-drawer-backdrop {
-  opacity: 1;
-}
-
-.mobile-drawer-content {
-  position: absolute;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  width: 80%;
-  max-width: 320px;
-  background-color: var(--color-bg-primary);
-  box-shadow: var(--shadow-lg);
-  padding: 30px;
+/* Masaüstü Header */
+.desktop-header {
   display: flex;
-  flex-direction: column;
-  gap: 30px;
-  transform: translateX(-100%);
-  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-  border-right: 1px solid var(--color-border);
+}
+.mobile-header {
+  display: none;
 }
 
-.mobile-drawer.open .mobile-drawer-content {
-  transform: translateX(0);
+/* Mobil Üst Bar (Mobile Header - Beymen Style) */
+@media (max-width: 1024px) {
+  .desktop-header {
+    display: none !important;
+  }
+  .mobile-header {
+    display: block !important;
+    background-color: var(--color-bg-primary);
+    border-bottom: 1px solid var(--color-border);
+    padding: 12px 20px;
+    position: relative;
+    z-index: 100;
+  }
+  .mobile-header-top {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin-bottom: 12px;
+  }
+  .mobile-header-top .logo {
+    font-size: 1.6rem !important;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+  .mobile-search-bar-container {
+    width: 100%;
+  }
+  .mobile-search-bar {
+    display: flex;
+    align-items: center;
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-sm);
+    padding: 8px 14px;
+    width: 100%;
+  }
+  .mobile-search-bar .search-icon {
+    color: var(--color-text-secondary);
+    margin-right: 10px;
+  }
+  .mobile-search-bar .search-input {
+    border: none;
+    background: transparent;
+    font-size: 0.85rem;
+    color: var(--color-text-primary);
+    width: 100%;
+    margin-left: 0;
+  }
 }
 
-.mobile-drawer-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--color-border);
-  padding-bottom: 15px;
+/* Mobil Alt Navigasyon Barı (Beymen & Lufian Style) */
+.mobile-bottom-nav {
+  display: none;
 }
 
-.mobile-drawer-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.mobile-nav-link {
-  font-size: 1.1rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--color-text-primary);
-  padding: 8px 0;
-  border-bottom: 1px solid transparent;
-  transition: var(--transition-fast);
-}
-
-.mobile-nav-link.active {
-  color: var(--color-accent);
-  border-bottom-color: var(--color-border);
+@media (max-width: 1024px) {
+  .mobile-bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background-color: var(--color-bg-primary);
+    border-top: 1px solid var(--color-border);
+    justify-content: space-around;
+    align-items: center;
+    z-index: 999;
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.03);
+  }
+  .bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    background: none;
+    border: none;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    flex: 1;
+    font-size: 0.65rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    transition: var(--transition-fast);
+  }
+  .bottom-nav-item.active {
+    color: var(--color-text-primary);
+    font-weight: 700;
+  }
+  .bottom-badge-count {
+    position: absolute;
+    top: -6px;
+    right: -10px;
+    background-color: var(--color-text-primary);
+    color: var(--color-bg-primary);
+    font-size: 0.58rem;
+    font-weight: 700;
+    min-width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3px;
+  }
+  
+  /* Sitenin altını kapatmaması için alt boşluk ekleyelim */
+  body {
+    padding-bottom: 70px !important;
+  }
 }
 
 /* Mobil Filtreleme Barı */
@@ -1868,27 +1912,6 @@ h1, h2, h3, h4, h5, h6 {
   border-color: var(--color-accent);
 }
 
-/* Mobil Responsive Düzeltmeleri */
-@media (max-width: 1024px) {
-  .header-container {
-    padding: 0 20px;
-  }
-  .menu-toggle {
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    background: none;
-    border: none;
-    cursor: pointer;
-  }
-  .nav-links {
-    display: none !important;
-  }
-  .search-bar-wrapper {
-    display: none !important;
-  }
-}
-
 @media (max-width: 992px) {
   .mobile-filter-bar {
     display: block;
@@ -1906,6 +1929,7 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+/* Mobil Izgara & Ürün Kartı Responsive Ayarları */
 @media (max-width: 768px) {
   .product-grid {
     grid-template-columns: repeat(2, 1fr) !important;
@@ -2000,20 +2024,6 @@ h1, h2, h3, h4, h5, h6 {
     width: 100% !important;
     height: 46px !important;
     justify-content: space-between !important;
-  }
-  
-  /* Header mobil düzenlemeleri */
-  .logo {
-    font-size: 1.5rem !important;
-  }
-  .header-actions {
-    gap: 10px !important;
-  }
-  .icon-btn {
-    padding: 4px !important;
-  }
-  .header-container {
-    height: 70px !important;
   }
 }
 

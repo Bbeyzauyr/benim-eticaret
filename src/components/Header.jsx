@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShoppingBag, Heart, Search, Sun, Moon, Menu, X, User, LogOut } from 'lucide-react';
+import { ShoppingBag, Heart, Search, Sun, Moon, User, LogOut } from 'lucide-react';
 
 export default function Header({
   cartCount,
@@ -17,27 +17,16 @@ export default function Header({
   onAuthClick,
   onSignOut
 }) {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
-
   return (
     <header className="header-wrapper">
-      <div className="container header-container">
-        {/* Sol: Hamburger ve Logo */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <button
-            className="menu-toggle"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Menü"
-            title="Menü"
-          >
-            <Menu size={24} />
-          </button>
-          <a href="#" className="logo" onClick={(e) => { e.preventDefault(); setView('home'); }}>
-            Librestore
-          </a>
-        </div>
+      {/* Masaüstü Üst Bar (Desktop Header) */}
+      <div className="container header-container desktop-header">
+        {/* Sol: Logo */}
+        <a href="#" className="logo" onClick={(e) => { e.preventDefault(); setView('home'); }}>
+          Librestore
+        </a>
 
-        {/* Orta: Navigasyon Linkleri (Desktop) */}
+        {/* Orta: Navigasyon Linkleri */}
         <nav className="nav-links">
           <a
             href="#"
@@ -145,53 +134,32 @@ export default function Header({
         </div>
       </div>
 
-      {/* Mobil Navigasyon Çekmecesi (Drawer) */}
-      <div className={`mobile-drawer ${isMobileMenuOpen ? 'open' : ''}`}>
-        <div className="mobile-drawer-backdrop" onClick={() => setIsMobileMenuOpen(false)} />
-        <div className="mobile-drawer-content">
-          <div className="mobile-drawer-header">
-            <span className="logo" style={{ fontSize: '1.6rem' }}>Librestore</span>
-            <button className="icon-btn" onClick={() => setIsMobileMenuOpen(false)}>
-              <X size={24} />
-            </button>
+      {/* Mobil Üst Bar (Mobile Header - Beymen Style) */}
+      <div className="mobile-header">
+        <div className="mobile-header-top">
+          <a href="#" className="logo" onClick={(e) => { e.preventDefault(); setView('home'); }}>
+            Librestore
+          </a>
+          <button className="icon-btn" onClick={toggleTheme} title="Tema Değiştir">
+            {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
+          </button>
+        </div>
+        <div className="mobile-search-bar-container">
+          <div className="mobile-search-bar">
+            <Search size={18} className="search-icon" />
+            <input
+              type="text"
+              placeholder="Ürün, Marka veya Kategori Arayın..."
+              className="search-input"
+              value={searchQuery}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                if (currentView !== 'shop') {
+                  setView('shop');
+                }
+              }}
+            />
           </div>
-          <nav className="mobile-drawer-nav">
-            <a
-              href="#"
-              className={`mobile-nav-link ${currentView === 'home' ? 'active' : ''}`}
-              onClick={(e) => { e.preventDefault(); setView('home'); setIsMobileMenuOpen(false); }}
-            >
-              Anasayfa
-            </a>
-            <a
-              href="#"
-              className={`mobile-nav-link ${currentView === 'shop' ? 'active' : ''}`}
-              onClick={(e) => { e.preventDefault(); setView('shop'); onCategorySelect('all'); setIsMobileMenuOpen(false); }}
-            >
-              Koleksiyon
-            </a>
-            <a
-              href="#"
-              className="mobile-nav-link"
-              onClick={(e) => { e.preventDefault(); setView('shop'); onCategorySelect('elbise'); setIsMobileMenuOpen(false); }}
-            >
-              Elbiseler
-            </a>
-            <a
-              href="#"
-              className="mobile-nav-link"
-              onClick={(e) => { e.preventDefault(); setView('shop'); onCategorySelect('triko'); setIsMobileMenuOpen(false); }}
-            >
-              Triko
-            </a>
-            <a
-              href="#"
-              className="mobile-nav-link"
-              onClick={(e) => { e.preventDefault(); setView('shop'); onCategorySelect('aksesuar'); setIsMobileMenuOpen(false); }}
-            >
-              Aksesuar
-            </a>
-          </nav>
         </div>
       </div>
     </header>

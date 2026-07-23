@@ -13,7 +13,7 @@ import AdminPanel from './components/AdminPanel';
 import InfoPages from './components/InfoPages';
 import { products } from './data/products';
 import { supabase } from './supabaseClient';
-import { Heart, ShoppingBag, ArrowLeft, Trash2 } from 'lucide-react';
+import { Heart, ShoppingBag, ArrowLeft, Trash2, Home, Grid, User } from 'lucide-react';
 
 export default function App() {
   const [view, setView] = useState('home'); // 'home', 'shop', 'checkout', 'wishlist', 'admin'
@@ -409,6 +409,57 @@ export default function App() {
         onClose={() => setIsAuthModalOpen(false)}
         onAuthSuccess={(u) => setUser(u)}
       />
+
+      {/* Mobil Alt Navigasyon Barı (Beymen & Lufian Style Bottom Bar) */}
+      <div className="mobile-bottom-nav">
+        <button
+          className={`bottom-nav-item ${view === 'home' ? 'active' : ''}`}
+          onClick={() => { setView('home'); }}
+        >
+          <Home size={20} />
+          <span>Ana Sayfa</span>
+        </button>
+        <button
+          className={`bottom-nav-item ${view === 'shop' ? 'active' : ''}`}
+          onClick={() => { setView('shop'); setSelectedCategory('all'); }}
+        >
+          <Grid size={20} />
+          <span>Kategoriler</span>
+        </button>
+        <button
+          className="bottom-nav-item"
+          onClick={() => setIsCartOpen(true)}
+        >
+          <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <ShoppingBag size={20} />
+            {cartCount > 0 && <span className="bottom-badge-count">{cartCount}</span>}
+          </div>
+          <span>Sepet</span>
+        </button>
+        <button
+          className={`bottom-nav-item ${view === 'wishlist' ? 'active' : ''}`}
+          onClick={() => { setView('wishlist'); }}
+        >
+          <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Heart size={20} />
+            {wishlist.length > 0 && <span className="bottom-badge-count">{wishlist.length}</span>}
+          </div>
+          <span>Favorilerim</span>
+        </button>
+        <button
+          className={`bottom-nav-item ${view === 'admin' ? 'active' : ''}`}
+          onClick={() => {
+            if (user) {
+              setView('admin');
+            } else {
+              setIsAuthModalOpen(true);
+            }
+          }}
+        >
+          <User size={20} />
+          <span>{user ? 'Hesabım' : 'Giriş Yap'}</span>
+        </button>
+      </div>
     </div>
   );
 }
