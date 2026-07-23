@@ -142,7 +142,7 @@ export default function Checkout({ cartItems, appliedPromo, user, onOrderComplet
             }))
         };
 
-        const response = await fetch('http://localhost:3001/api/pay', {
+        const response = await fetch('https://benim-eticaret.onrender.com/api/pay', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
