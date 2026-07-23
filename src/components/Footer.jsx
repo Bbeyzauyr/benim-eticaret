@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Instagram, Facebook, Twitter, Mail, CheckCircle2 } from 'lucide-react';
 
-export default function Footer() {
+export default function Footer({ setView }) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
@@ -10,6 +10,14 @@ export default function Footer() {
     if (email) {
       setSubscribed(true);
       setEmail('');
+    }
+  };
+
+  const handleLinkClick = (e, targetView) => {
+    e.preventDefault();
+    if (typeof setView === 'function') {
+      setView(targetView);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
@@ -40,10 +48,10 @@ export default function Footer() {
           <div>
             <h4 className="footer-col-title">Müşteri Hizmetleri</h4>
             <div className="footer-links-list">
-              <a href="#" className="footer-link">Sıkça Sorulan Sorular</a>
-              <a href="#" className="footer-link">Kargo & Teslimat</a>
-              <a href="#" className="footer-link">Kolay İade & Değişim</a>
-              <a href="#" className="footer-link">Sipariş Takibi</a>
+              <a href="#" className="footer-link" onClick={(e) => handleLinkClick(e, 'faq')}>Sıkça Sorulan Sorular</a>
+              <a href="#" className="footer-link" onClick={(e) => handleLinkClick(e, 'shipping-returns')}>Kargo & Teslimat</a>
+              <a href="#" className="footer-link" onClick={(e) => handleLinkClick(e, 'shipping-returns')}>Kolay İade & Değişim</a>
+              <a href="#" className="footer-link" onClick={(e) => handleLinkClick(e, 'faq')}>Sipariş Takibi</a>
             </div>
           </div>
 
@@ -51,10 +59,10 @@ export default function Footer() {
           <div>
             <h4 className="footer-col-title">Kurumsal</h4>
             <div className="footer-links-list">
-              <a href="#" className="footer-link">Hakkımızda</a>
-              <a href="#" className="footer-link">Sürdürülebilirlik</a>
-              <a href="#" className="footer-link">Gizlilik Sözleşmesi</a>
-              <a href="#" className="footer-link">İletişim</a>
+              <a href="#" className="footer-link" onClick={(e) => handleLinkClick(e, 'about')}>Hakkımızda</a>
+              <a href="#" className="footer-link" onClick={(e) => handleLinkClick(e, 'about')}>Sürdürülebilirlik</a>
+              <a href="#" className="footer-link" onClick={(e) => handleLinkClick(e, 'privacy')}>Gizlilik Sözleşmesi</a>
+              <a href="#" className="footer-link" onClick={(e) => handleLinkClick(e, 'contact')}>İletişim</a>
             </div>
           </div>
 
@@ -101,8 +109,8 @@ export default function Footer() {
         <div className="footer-bottom">
           <p>© 2026 Librestore Women's Apparel. Tüm Hakları Saklıdır.</p>
           <div style={{ display: 'flex', gap: '20px' }}>
-            <a href="#" className="footer-link" style={{ fontSize: '0.8rem' }}>Kullanım Koşulları</a>
-            <a href="#" className="footer-link" style={{ fontSize: '0.8rem' }}>KVKK Aydınlatma Metni</a>
+            <a href="#" className="footer-link" style={{ fontSize: '0.8rem' }} onClick={(e) => handleLinkClick(e, 'privacy')}>Kullanım Koşulları</a>
+            <a href="#" className="footer-link" style={{ fontSize: '0.8rem' }} onClick={(e) => handleLinkClick(e, 'privacy')}>KVKK Aydınlatma Metni</a>
           </div>
         </div>
       </div>

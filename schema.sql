@@ -44,20 +44,25 @@ END $$;
 
 CREATE POLICY "Products_Select_Policy" ON public.products FOR SELECT USING (true);
 CREATE POLICY "Orders_Insert_Policy" ON public.orders FOR INSERT WITH CHECK (true);
-CREATE POLICY "Orders_Select_Policy" ON public.orders FOR SELECT USING (auth.uid() = user_id);
-CREATE POLICY "Profiles_All_Policy" ON public.profiles FOR ALL USING (auth.uid() = id);
+CREATE POLICY "Orders_Select_Policy" ON public.orders FOR SELECT USING (auth.uid() = user_id OR auth.jwt() -> 'user_metadata' ->> 'role' = 'admin' OR auth.jwt() ->> 'email' = 'azyebuyr.65@gmail.com');
+CREATE POLICY "Profiles_All_Policy" ON public.profiles FOR ALL USING (auth.uid() = id OR auth.jwt() -> 'user_metadata' ->> 'role' = 'admin' OR auth.jwt() ->> 'email' = 'azyebuyr.65@gmail.com');
 
 CREATE OR REPLACE FUNCTION public.handle_new_user()
 RETURNS TRIGGER AS $func$
 BEGIN
-  INSERT INTO public.profiles (id, email, first_name, last_name)
+  INSERT INTO public.profiles (id, email, first_name, last_name, phone)
   VALUES (
     new.id,
     new.email,
     new.raw_user_meta_data->>'first_name',
-    new.raw_user_meta_data->>'last_name'
+    new.raw_user_meta_data->>'last_name',
+    new.raw_user_meta_data->>'phone'
   )
-  ON CONFLICT (id) DO NOTHING;
+  ON CONFLICT (id) DO UPDATE SET
+    first_name = EXCLUDED.first_name,
+    last_name = EXCLUDED.last_name,
+    phone = EXCLUDED.phone,
+    email = EXCLUDED.email;
   RETURN new;
 END;
 $func$ LANGUAGE plpgsql SECURITY DEFINER;

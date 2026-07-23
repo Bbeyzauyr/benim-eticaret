@@ -49,16 +49,8 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }) {
         });
         if (authErr) throw authErr;
 
-        // Gerçek Supabase'de profile kaydı tetiklemek için tetikleyici
-        if (!supabase.isMock) {
-          const { error: profileErr } = await supabase.from('profiles').insert({
-            id: data.user.id,
-            first_name: firstName,
-            last_name: lastName,
-            phone: phone
-          });
-          if (profileErr) console.error('Profil kaydedilirken hata oluştu:', profileErr);
-        }
+        // Profil kaydı veritabanındaki tetikleyici (trigger) tarafından otomatik olarak handle_new_user() fonksiyonu ile oluşturulmaktadır.
+        // Bu sayede hem mükerrer kayıt hatası hem de yetkisiz RLS ekleme hatası engellenmiş olur.
 
         setSuccessMsg('Kaydınız başarıyla oluşturuldu! Giriş yapılıyor...');
         setTimeout(() => {

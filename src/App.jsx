@@ -10,6 +10,7 @@ import Footer from './components/Footer';
 import ProductCard from './components/ProductCard';
 import AuthModal from './components/AuthModal';
 import AdminPanel from './components/AdminPanel';
+import InfoPages from './components/InfoPages';
 import { products } from './data/products';
 import { supabase } from './supabaseClient';
 import { Heart, ShoppingBag, ArrowLeft, Trash2 } from 'lucide-react';
@@ -28,9 +29,19 @@ export default function App() {
         const formattedProducts = data.map(p => ({
           ...p,
           image: p.image_url,
-          sizes: ['S', 'M', 'L'], // Veritabanında beden tablosu olmadığı için varsayılan atıyoruz
-          rating: 5.0,
-          reviewCount: 0
+          sizes: p.sizes || ['S', 'M', 'L'],
+          colors: p.colors && p.colors.length > 0 ? p.colors : [{ name: 'Standart', hex: '#1E1E1E' }],
+          features: p.features || [
+            '%100 Kaliteli Dokuma Kumaş',
+            'Nefes alan hafif doku',
+            'Hassas makine yıkama önerilir'
+          ],
+          details: p.details || p.description || 'Bu premium tasarım ürün, yüksek kaliteli malzemelerle özenle üretilmiştir.',
+          reviews: p.reviews || [
+            { author: 'Zeynep Y.', rating: 5, date: '15 Haziran 2026', comment: 'Ürünün kalitesi ve duruşu harika, tavsiye ederim.' }
+          ],
+          rating: p.rating || 5.0,
+          reviewCount: p.reviewCount || 1
         }));
         // Yeniden eskiye sıralı
         setProductList(formattedProducts.sort((a,b) => new Date(b.created_at) - new Date(a.created_at)));
@@ -357,10 +368,14 @@ export default function App() {
             onLoginSuccess={(u) => setUser(u)}
           />
         )}
+
+        {['faq', 'shipping-returns', 'about', 'privacy', 'contact'].includes(view) && (
+          <InfoPages view={view} setView={setView} />
+        )}
       </main>
 
       {/* Alt Bilgi (Footer) */}
-      <Footer />
+      <Footer setView={setView} />
 
       {/* Detay Modalı */}
       {selectedProduct && (
