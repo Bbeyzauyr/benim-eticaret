@@ -167,7 +167,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }) {
           {activeTab === 'signup' && (
             <>
               {/* Ad & Soyad */}
-              <div style={{ display: 'flex', gap: '16px' }}>
+              <div className="auth-form-row">
                 <div style={{ flex: 1 }}>
                   <label className="form-label" style={{ fontSize: '0.75rem', marginBottom: '6px' }}>Adı</label>
                   <div style={{ position: 'relative' }}>

@@ -115,9 +115,9 @@ export default function ProductDetailModal({
             </div>
 
             {/* Adet Seçici ve Sepete Ekle */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <div className="modal-option-title">Adet</div>
-              <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
+              <div className="modal-actions-row">
                 <div className="qty-picker">
                   <button className="qty-btn" onClick={() => handleQtyChange('dec')}>-</button>
                   <span className="qty-val">{quantity}</span>

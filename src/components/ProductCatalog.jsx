@@ -97,10 +97,23 @@ export default function ProductCatalog({
       });
   }, [products, selectedCategory, selectedSizes, selectedColors, maxPrice, sortBy, searchQuery]);
 
+  const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
+
   return (
-    <div className="container catalog-layout">
-      {/* Sol Filtreleme Barı */}
-      <aside className="filter-sidebar">
+    <div className="container">
+      {/* Mobil Filtreleme ve Sıralama Butonu */}
+      <div className="mobile-filter-bar">
+        <button
+          className="mobile-filter-trigger-btn"
+          onClick={() => setIsMobileFilterOpen(!isMobileFilterOpen)}
+        >
+          {isMobileFilterOpen ? 'Filtreleri Kapat' : 'Filtrele ve Sırala'}
+        </button>
+      </div>
+
+      <div className="catalog-layout">
+        {/* Sol Filtreleme Barı */}
+        <aside className={`filter-sidebar ${isMobileFilterOpen ? 'open' : ''}`}>
         {/* Kategori Filtresi */}
         <div className="filter-section">
           <h3 className="filter-title">Kategoriler</h3>
@@ -246,6 +259,7 @@ export default function ProductCatalog({
           </div>
         )}
       </main>
+      </div>
     </div>
   );
 }
