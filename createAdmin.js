@@ -4,30 +4,29 @@ const supabaseUrl = 'https://ccmilxcldklzedzebeec.supabase.co';
 const supabaseKey = 'sb_publishable_wLi6OUtl6ivh4cxiT3-GFg__QXcTQsO';
 const supabase = createClient(supabaseUrl, supabaseKey);
 
-async function setAdminMeta() {
-    console.log("Admin yetkisi veriliyor (Metadata üzerinden)...");
+async function createAdminUser() {
+    console.log("Admin kullanıcısı oluşturuluyor...");
     
-    // Giriş yap
-    const { data: loginData, error: loginErr } = await supabase.auth.signInWithPassword({
+    // Üye yap (Sign Up)
+    const { data, error } = await supabase.auth.signUp({
         email: 'azyebuyr.65@gmail.com',
-        password: 'Yedinciev6565.'
-    });
-    
-    if (loginErr) {
-        console.error("Giriş Hatası:", loginErr.message);
-        return;
-    }
-    
-    // Auth Metadata güncelle (Kullanıcı profili bağımsız)
-    const { data, error } = await supabase.auth.updateUser({
-        data: { role: 'admin' }
+        password: 'Yedinciev6565.',
+        options: {
+            data: {
+                role: 'admin',
+                first_name: 'Yönetici',
+                last_name: 'Librestore'
+            }
+        }
     });
     
     if (error) {
-        console.error("Güncelleme Hatası:", error.message);
-    } else {
-        console.log("✅ Hesap başarıyla Admin yapıldı! (Metadata yoluyla)");
+        console.error("Kayıt Hatası:", error.message);
+        return;
     }
+    
+    console.log("✅ Admin hesabı başarıyla oluşturuldu!");
+    console.log("Kullanıcı Bilgileri:", data.user ? { email: data.user.email, id: data.user.id } : "Veri yok");
 }
 
-setAdminMeta();
+createAdminUser();

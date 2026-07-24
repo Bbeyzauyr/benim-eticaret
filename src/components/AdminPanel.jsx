@@ -46,6 +46,43 @@ export default function AdminPanel({
     image: '/images/linen_dress.png'
   });
 
+  const [uploadingImage, setUploadingImage] = useState(false);
+  const [uploadError, setUploadError] = useState('');
+
+  const handleImageUpload = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    setUploadingImage(true);
+    setUploadError('');
+
+    try {
+      const fileExt = file.name.split('.').pop();
+      const fileName = `${Math.random().toString(36).substring(2, 15)}.${fileExt}`;
+      const filePath = `${fileName}`;
+
+      const { data, error: uploadError } = await supabase.storage
+        .from('products')
+        .upload(filePath, file);
+
+      if (uploadError) {
+        throw uploadError;
+      }
+
+      const { data: { publicUrl } } = supabase.storage
+        .from('products')
+        .getPublicUrl(filePath);
+
+      setNewProduct(prev => ({ ...prev, image: publicUrl }));
+      console.log("Görsel yüklendi:", publicUrl);
+    } catch (err) {
+      console.error("Görsel yükleme hatası:", err);
+      setUploadError('Görsel yüklenemedi. Supabase Storage panelinde "products" adında Public bir bucket oluşturduğunuzdan emin olun.');
+    } finally {
+      setUploadingImage(false);
+    }
+  };
+
   // Siparişleri ve Üyeleri Supabase'den Yükle
   useEffect(() => {
     const fetchData = async () => {
@@ -678,20 +715,65 @@ export default function AdminPanel({
                   </div>
 
                   <div className="form-group">
-                    <label className="form-label">Görsel Yolu</label>
-                    <select
-                      className="form-input"
-                      value={newProduct.image}
-                      onChange={(e) => setNewProduct(prev => ({ ...prev, image: e.target.value }))}
-                      style={{ cursor: 'pointer' }}
-                    >
-                      <option value="/images/linen_dress.png">Keten Elbise Görseli</option>
-                      <option value="/images/trench_coat.png">Trençkot Görseli</option>
-                      <option value="/images/silk_blouse.png">İpek Bluz Görseli</option>
-                      <option value="/images/knit_sweater.png">Triko Kazak Görseli</option>
-                      <option value="/images/linen_trousers.png">Keten Pantolon Görseli</option>
-                      <option value="/images/leather_bag.png">Deri Çanta Görseli</option>
-                    </select>
+                    <label className="form-label">Ürün Görseli</label>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleImageUpload}
+                        style={{ display: 'none' }}
+                        id="admin-image-upload"
+                      />
+                      <label
+                        htmlFor="admin-image-upload"
+                        style={{
+                          display: 'inline-block',
+                          textAlign: 'center',
+                          padding: '10px 15px',
+                          backgroundColor: 'var(--color-bg-secondary)',
+                          border: '1px solid var(--color-border)',
+                          borderRadius: 'var(--border-radius-sm)',
+                          cursor: 'pointer',
+                          fontSize: '0.85rem',
+                          fontWeight: 600,
+                          color: 'var(--color-text-primary)',
+                          transition: 'all 0.2s'
+                        }}
+                      >
+                        {uploadingImage ? 'Görsel Yükleniyor...' : 'Cihazdan Görsel Seç / Yükle 📸'}
+                      </label>
+                      
+                      <input
+                        type="text"
+                        className="form-input"
+                        placeholder="Veya görsel web URL'si yapıştırın..."
+                        value={newProduct.image}
+                        onChange={(e) => setNewProduct(prev => ({ ...prev, image: e.target.value }))}
+                      />
+
+                      {uploadError && (
+                        <p style={{ color: '#E25C5C', fontSize: '0.75rem', margin: '4px 0 0' }}>{uploadError}</p>
+                      )}
+
+                      {newProduct.image && (
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '5px' }}>
+                          <img
+                            src={newProduct.image}
+                            alt="Önizleme"
+                            style={{
+                              width: '50px',
+                              height: '50px',
+                              objectFit: 'cover',
+                              borderRadius: 'var(--border-radius-sm)',
+                              border: '1px solid var(--color-border)'
+                            }}
+                          />
+                          <span style={{ fontSize: '0.75rem', color: 'var(--color-text-secondary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '250px' }}>
+                            Yüklendi: {newProduct.image}
+                          </span>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
 
