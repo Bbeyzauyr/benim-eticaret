@@ -139,6 +139,11 @@ export default function App() {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 
+  // Sayfa görünümü değiştiğinde sepet drawer'ını otomatik kapat
+  useEffect(() => {
+    setIsCartOpen(false);
+  }, [view]);
+
   // Tema Değiştirici
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
@@ -424,14 +429,14 @@ export default function App() {
       <div className="mobile-bottom-nav">
         <button
           className={`bottom-nav-item ${view === 'home' ? 'active' : ''}`}
-          onClick={() => { setView('home'); }}
+          onClick={() => { setView('home'); setIsCartOpen(false); }}
         >
           <Home size={20} />
           <span>Ana Sayfa</span>
         </button>
         <button
           className={`bottom-nav-item ${view === 'shop' ? 'active' : ''}`}
-          onClick={() => { setView('shop'); setSelectedCategory('all'); }}
+          onClick={() => { setView('shop'); setSelectedCategory('all'); setIsCartOpen(false); }}
         >
           <Grid size={20} />
           <span>Kategoriler</span>
@@ -448,7 +453,7 @@ export default function App() {
         </button>
         <button
           className={`bottom-nav-item ${view === 'wishlist' ? 'active' : ''}`}
-          onClick={() => { setView('wishlist'); }}
+          onClick={() => { setView('wishlist'); setIsCartOpen(false); }}
         >
           <div style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Heart size={20} />
@@ -459,6 +464,7 @@ export default function App() {
         <button
           className={`bottom-nav-item ${view === 'admin' ? 'active' : ''}`}
           onClick={() => {
+            setIsCartOpen(false);
             if (user) {
               setView('admin');
             } else {
