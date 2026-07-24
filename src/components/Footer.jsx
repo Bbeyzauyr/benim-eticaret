@@ -32,7 +32,7 @@ export default function Footer({ setView }) {
               Modern kadının zamansız ve kaliteli stil arayışına rehberlik eden premium giyim ve aksesuar koleksiyonları.
             </p>
             <div className="footer-socials">
-              <a href="https://www.instagram.com/librestore.net" target="_blank" rel="noreferrer" className="icon-btn" style={{ padding: '6px' }}>
+              <a href="https://www.instagram.com/librestorecollection?igsh=eTQxNG9ydXJrY2Nk&utm_source=qr" target="_blank" rel="noreferrer" className="icon-btn" style={{ padding: '6px' }}>
                 <Instagram size={18} />
               </a>
             </div>
