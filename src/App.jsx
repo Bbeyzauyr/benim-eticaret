@@ -256,9 +256,6 @@ export default function App() {
             {/* Banner ve Harekete Geçirici Slaytlar */}
             <Hero onShopClick={() => { setView('shop'); setSelectedCategory('all'); }} />
             
-            {/* Kategori Vitrinleri */}
-            <CategoryList onCategorySelect={handleCategorySelect} />
-            
             {/* Öne Çıkan Ürünler (Katalog Görünümünün bir kısmı) */}
             <section className="container" style={{ padding: '40px 0 80px' }}>
               <h2 className="section-title">Öne Çıkanlar</h2>
