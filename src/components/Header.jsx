@@ -15,7 +15,8 @@ export default function Header({
   onCategorySelect,
   user,
   onAuthClick,
-  onSignOut
+  onSignOut,
+  isComingSoon
 }) {
   return (
     <header className="header-wrapper">
@@ -56,6 +57,31 @@ export default function Header({
           >
             Koleksiyon
           </a>
+          {!isComingSoon && (
+            <>
+              <a
+                href="#"
+                className="nav-link"
+                onClick={(e) => { e.preventDefault(); setView('shop'); onCategorySelect('elbise'); }}
+              >
+                Elbiseler
+              </a>
+              <a
+                href="#"
+                className="nav-link"
+                onClick={(e) => { e.preventDefault(); setView('shop'); onCategorySelect('triko'); }}
+              >
+                Triko
+              </a>
+              <a
+                href="#"
+                className="nav-link"
+                onClick={(e) => { e.preventDefault(); setView('shop'); onCategorySelect('aksesuar'); }}
+              >
+                Aksesuar
+              </a>
+            </>
+          )}
         </nav>
 
         {/* Sağ: Arama, İstek Listesi, Sepet, Tema Değiştirici */}
