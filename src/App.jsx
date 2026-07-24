@@ -262,34 +262,47 @@ export default function App() {
             {/* Öne Çıkan Ürünler (Katalog Görünümünün bir kısmı) */}
             <section className="container" style={{ padding: '40px 0 80px' }}>
               <h2 className="section-title">Öne Çıkanlar</h2>
-              <div className="product-grid" style={{ marginTop: '30px' }}>
-                {productList.slice(0, 3).map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                    onProductClick={setSelectedProduct}
-                    onWishlistToggle={handleWishlistToggle}
-                    isWishlisted={wishlist.includes(product.id)}
-                    onQuickAdd={handleQuickAdd}
-                  />
-                ))}
+              <div style={{
+                textAlign: 'center',
+                padding: '80px 20px',
+                backgroundColor: 'var(--color-bg-secondary)',
+                borderRadius: 'var(--border-radius-lg)',
+                border: '1px solid var(--color-border)',
+                marginTop: '30px',
+                boxShadow: 'var(--shadow-sm)'
+              }}>
+                <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.8rem', marginBottom: '10px' }}>Yeni Sezon Yakında Sizlerle</h3>
+                <p style={{ color: 'var(--color-text-secondary)', maxWidth: '500px', margin: '0 auto', fontSize: '0.95rem', lineHeight: '1.6' }}>
+                  Yeni sezon koleksiyonumuz çok yakında burada listelenecektir. İlk 100 üyemize özel indirim fırsatlarından yararlanmak için şimdiden üye olabilirsiniz.
+                </p>
               </div>
             </section>
           </>
         )}
 
         {view === 'shop' && (
-          <div style={{ padding: '60px 0' }}>
-            <ProductCatalog
-              products={productList}
-              selectedCategory={selectedCategory}
-              onCategorySelect={setSelectedCategory}
-              onProductClick={setSelectedProduct}
-              onWishlistToggle={handleWishlistToggle}
-              wishlist={wishlist}
-              onQuickAdd={handleQuickAdd}
-              searchQuery={searchQuery}
-            />
+          <div style={{ padding: '80px 0', minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div className="container" style={{ textAlign: 'center' }}>
+              <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '2.5rem', marginBottom: '15px' }}>Koleksiyon Yakında</h2>
+              <p style={{ color: 'var(--color-text-secondary)', maxWidth: '600px', margin: '0 auto 30px', fontSize: '1.05rem', lineHeight: '1.6' }}>
+                Özel tasarım parçalarımız ve yeni sezon koleksiyonumuz çok yakında burada sergilenecektir. Üye olup bildirimleri açarak lansmandan ilk siz haberdar olabilirsiniz.
+              </p>
+              <button 
+                onClick={() => setView('home')}
+                style={{
+                  padding: '12px 28px',
+                  backgroundColor: 'var(--color-text-primary)',
+                  color: 'var(--color-bg-primary)',
+                  border: 'none',
+                  borderRadius: 'var(--border-radius-sm)',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  fontSize: '0.9rem'
+                }}
+              >
+                Ana Sayfaya Dön
+              </button>
+            </div>
           </div>
         )}
 

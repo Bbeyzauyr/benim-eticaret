@@ -19,6 +19,20 @@ export default function Header({
 }) {
   return (
     <header className="header-wrapper">
+      {/* İndirim Bildirim Çubuğu (Announcement Bar) */}
+      <div className="announcement-bar" style={{
+        backgroundColor: 'var(--color-text-primary)',
+        color: 'var(--color-bg-primary)',
+        textAlign: 'center',
+        padding: '8px 10px',
+        fontSize: '0.8rem',
+        fontWeight: 600,
+        letterSpacing: '0.05em',
+        borderBottom: '1px solid var(--color-border)'
+      }}>
+        İLK 100 ÜYEYE ÖZEL %10 İNDİRİM! KAYIT OLUN VE <strong style={{ color: 'var(--color-accent)' }}>LIBRE10</strong> KODUNU KULLANIN ✨
+      </div>
+
       {/* Masaüstü Üst Bar (Desktop Header) */}
       <div className="container header-container desktop-header">
         {/* Sol: Logo */}

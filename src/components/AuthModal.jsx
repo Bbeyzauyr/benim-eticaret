@@ -52,11 +52,11 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess }) {
         // Profil kaydı veritabanındaki tetikleyici (trigger) tarafından otomatik olarak handle_new_user() fonksiyonu ile oluşturulmaktadır.
         // Bu sayede hem mükerrer kayıt hatası hem de yetkisiz RLS ekleme hatası engellenmiş olur.
 
-        setSuccessMsg('Kaydınız başarıyla oluşturuldu! Giriş yapılıyor...');
+        setSuccessMsg('Kaydınız başarıyla oluşturuldu! İlk 100 üyeye özel %10 indirim kodunuz: LIBRE10 🌸');
         setTimeout(() => {
           onAuthSuccess(data.user);
           onClose();
-        }, 1500);
+        }, 3500);
       }
     } catch (err) {
       setError(err.message || 'Bir hata oluştu. Lütfen bilgilerinizi kontrol edin.');

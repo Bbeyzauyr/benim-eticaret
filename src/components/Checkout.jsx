@@ -142,7 +142,8 @@ export default function Checkout({ cartItems, appliedPromo, user, onOrderComplet
             }))
         };
 
-        const response = await fetch('https://benim-eticaret.onrender.com/api/pay', {
+        const apiBaseUrl = import.meta.env.VITE_API_URL || 'https://benim-eticaret.onrender.com';
+        const response = await fetch(`${apiBaseUrl}/api/pay`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)

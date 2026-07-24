@@ -98,8 +98,9 @@ export default function AdminPanel({
   };
 
   // Eğer giriş yapan kullanıcı admin değilse, Login Kartını göster
-  // Note: App.jsx pass user. We optionally check profile role if needed, but signing in already validated it.
-  if (!user) {
+  const isAdmin = user && (user.email === 'azyebuyr.65@gmail.com' || user.user_metadata?.role === 'admin');
+
+  if (!user || !isAdmin) {
     return (
       <div className="container" style={{ padding: '80px 0', minHeight: '80vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
         <button

@@ -13,9 +13,9 @@ const merchant_id = process.env.PAYTR_MERCHANT_ID || 'sizin_merchant_id';
 const merchant_key = process.env.PAYTR_MERCHANT_KEY || 'sizin_merchant_key';
 const merchant_salt = process.env.PAYTR_MERCHANT_SALT || 'sizin_merchant_salt';
 
-// SUNUM İÇİN DEMO MODU AÇIK
-// (Gerçek PayTR API Keyler girilene kadar, yapay zeka tarafından demo gösterişi için "simüle" ödeme başarılı kabul edilecek)
-const IS_DEMO_MODE = true;
+// SUNUM VE TESTLER İÇİN DEMO MODU
+// Varsayılan olarak aktiftir. Canlıya geçerken ortam değişkenlerinden IS_DEMO_MODE=false yapılmalıdır.
+const IS_DEMO_MODE = process.env.IS_DEMO_MODE !== 'false';
 
 app.post('/api/pay', (req, res) => {
     // React'ten gelen (Checkout.jsx) aynı payload'ı okuyoruz
@@ -57,7 +57,7 @@ app.post('/api/pay', (req, res) => {
     res.status(500).json({ status: 'error', errorMessage: 'Canlı PayTR API Anahtarları Bekleniyor.' });
 });
 
-const PORT = 3001;
+const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
-    console.log(`🚀 PayTR Backend Sunucusu Çalışıyor: http://localhost:${PORT}`);
+    console.log(`🚀 PayTR Backend Sunucusu Çalışıyor: port ${PORT}`);
 });
