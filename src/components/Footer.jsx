@@ -31,9 +31,25 @@ export default function Footer({ setView }) {
             <p className="footer-about-text">
               Modern kadının zamansız ve kaliteli stil arayışına rehberlik eden premium giyim ve aksesuar koleksiyonları.
             </p>
-            <div className="footer-socials">
-              <a href="https://www.instagram.com/librestorecollection?igsh=eTQxNG9ydXJrY2Nk&utm_source=qr" target="_blank" rel="noreferrer" className="icon-btn" style={{ padding: '6px' }}>
+            <div className="footer-socials" style={{ marginTop: '16px' }}>
+              <a
+                href="https://www.instagram.com/librestorecollection?igsh=eTQxNG9ydXJrY2Nk&utm_source=qr"
+                target="_blank"
+                rel="noreferrer"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                  color: 'var(--color-text-primary)',
+                  textDecoration: 'none',
+                  fontSize: '0.9rem',
+                  fontWeight: 600,
+                  transition: 'opacity 0.2s'
+                }}
+                className="instagram-follow-btn"
+              >
                 <Instagram size={18} />
+                <span>Bizi Takip Edin</span>
               </a>
             </div>
           </div>
